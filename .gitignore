@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+*.pyc
+*.pt
+*.pth
+*.csv
+data/
+outputs/
+.DS_Store
