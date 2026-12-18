@@ -1,0 +1,159 @@
+{
+  "target_size": 384,
+  "pad_value": 0,
+  "foreground": {
+    "blur_ksize": 11,
+    "threshold": 10,
+    "otsu_scale": 0.85,
+    "close_kernel": 11,
+    "open_kernel": 5,
+    "dilate_iterations": 1,
+    "min_component_area_ratio": 0.08
+  },
+  "circle": {
+    "crop_radius_scale": 1.06,
+    "apply_output_circle_mask": true,
+    "output_circle_radius_ratio": 0.98,
+    "edge_sample_points": 360
+  },
+  "quality": {
+    "stats_mask_erode_kernel": 5,
+    "underexposed_threshold": 24,
+    "overexposed_threshold": 245,
+    "hard_min_roi_area_ratio": 0.1,
+    "soft_min_roi_area_ratio": 0.14,
+    "hard_min_roi_gray_mean": 28.0,
+    "soft_min_roi_gray_mean": 42.0,
+    "hard_min_roi_gray_std": 10.0,
+    "soft_min_roi_gray_std": 14.0,
+    "hard_min_roi_dynamic_range": 42.0,
+    "soft_min_roi_dynamic_range": 62.0,
+    "hard_min_blur_score": 18.0,
+    "soft_min_blur_score": 40.0,
+    "hard_max_underexposed_ratio": 0.5,
+    "soft_max_underexposed_ratio": 0.28,
+    "hard_max_overexposed_ratio": 0.1,
+    "soft_max_overexposed_ratio": 0.04,
+    "hard_min_fov_complete_ratio": 0.62,
+    "soft_min_fov_complete_ratio": 0.8,
+    "hard_min_border_margin_ratio": 0.9,
+    "soft_min_border_margin_ratio": 1.02,
+    "hard_max_edge_truncation_ratio": 0.08,
+    "soft_max_edge_truncation_ratio": 0.02,
+    "soft_max_center_offset_ratio": 0.18,
+    "extreme_min_fov_complete_ratio": 0.62,
+    "extreme_min_border_margin_ratio": 0.9,
+    "extreme_max_edge_truncation_ratio": 0.08,
+    "dark_region_abs_threshold": 45,
+    "dark_region_percentile": 15.0,
+    "dark_region_close_kernel": 9,
+    "dark_region_open_kernel": 5,
+    "dark_region_min_component_pixels": 196,
+    "central_zone_radius_ratio": 0.35,
+    "hard_max_largest_dark_region_ratio": 0.1,
+    "soft_max_largest_dark_region_ratio": 0.05,
+    "hard_max_central_dark_region_ratio": 0.08,
+    "soft_max_central_dark_region_ratio": 0.03
+  },
+  "quality_profiles": {
+    "strict": {
+      "threshold_overrides": {},
+      "behavior_overrides": {
+        "enable_soft_rules": true,
+        "use_contrast_rule": true,
+        "use_dynamic_range_rule": true,
+        "use_center_offset_soft_rule": true,
+        "fov_hard_extreme_only": false
+      }
+    },
+    "aptos_medium": {
+      "threshold_overrides": {
+        "hard_min_roi_area_ratio": 0.08,
+        "soft_min_roi_area_ratio": 0.12,
+        "hard_min_roi_gray_mean": 22.0,
+        "soft_min_roi_gray_mean": 34.0,
+        "hard_min_roi_gray_std": 7.0,
+        "soft_min_roi_gray_std": 10.0,
+        "hard_min_roi_dynamic_range": 30.0,
+        "soft_min_roi_dynamic_range": 45.0,
+        "hard_min_blur_score": 12.0,
+        "soft_min_blur_score": 26.0,
+        "hard_max_underexposed_ratio": 0.62,
+        "soft_max_underexposed_ratio": 0.4,
+        "hard_max_overexposed_ratio": 0.14,
+        "soft_max_overexposed_ratio": 0.06,
+        "soft_min_fov_complete_ratio": 0.72,
+        "soft_min_border_margin_ratio": 0.94,
+        "soft_max_edge_truncation_ratio": 0.04,
+        "extreme_min_fov_complete_ratio": 0.35,
+        "extreme_min_border_margin_ratio": 0.55,
+        "extreme_max_edge_truncation_ratio": 0.25,
+        "hard_max_largest_dark_region_ratio": 0.16,
+        "soft_max_largest_dark_region_ratio": 0.1,
+        "hard_max_central_dark_region_ratio": 0.12,
+        "soft_max_central_dark_region_ratio": 0.07,
+        "soft_max_center_offset_ratio": 0.24
+      },
+      "behavior_overrides": {
+        "enable_soft_rules": true,
+        "use_contrast_rule": true,
+        "use_dynamic_range_rule": true,
+        "use_center_offset_soft_rule": true,
+        "fov_hard_extreme_only": true
+      }
+    },
+    "messidor": {
+      "threshold_overrides": {
+        "hard_min_roi_area_ratio": 0.08,
+        "soft_min_roi_area_ratio": 0.12,
+        "hard_min_roi_gray_mean": 22.0,
+        "soft_min_roi_gray_mean": 34.0,
+        "hard_min_blur_score": 10.0,
+        "soft_min_blur_score": 24.0,
+        "hard_max_underexposed_ratio": 0.65,
+        "soft_max_underexposed_ratio": 0.4,
+        "hard_max_overexposed_ratio": 0.16,
+        "soft_max_overexposed_ratio": 0.08,
+        "hard_min_fov_complete_ratio": 0.5,
+        "soft_min_fov_complete_ratio": 0.72,
+        "hard_min_border_margin_ratio": 0.78,
+        "soft_min_border_margin_ratio": 0.92,
+        "hard_max_edge_truncation_ratio": 0.14,
+        "soft_max_edge_truncation_ratio": 0.05,
+        "hard_max_largest_dark_region_ratio": 0.18,
+        "soft_max_largest_dark_region_ratio": 0.1,
+        "hard_max_central_dark_region_ratio": 0.12,
+        "soft_max_central_dark_region_ratio": 0.06
+      },
+      "behavior_overrides": {
+        "enable_soft_rules": false,
+        "use_contrast_rule": false,
+        "use_dynamic_range_rule": false,
+        "use_center_offset_soft_rule": false,
+        "fov_hard_extreme_only": false
+      }
+    },
+    "idrid_relaxed_fov": {
+      "threshold_overrides": {
+        "hard_min_fov_complete_ratio": 0.5,
+        "soft_min_fov_complete_ratio": 0.7,
+        "hard_min_border_margin_ratio": 0.72,
+        "soft_min_border_margin_ratio": 0.88,
+        "hard_max_edge_truncation_ratio": 0.16,
+        "soft_max_edge_truncation_ratio": 0.08,
+        "extreme_min_fov_complete_ratio": 0.3,
+        "extreme_min_border_margin_ratio": 0.45,
+        "extreme_max_edge_truncation_ratio": 0.35,
+        "soft_max_center_offset_ratio": 0.28
+      },
+      "behavior_overrides": {
+        "enable_soft_rules": true,
+        "use_contrast_rule": true,
+        "use_dynamic_range_rule": true,
+        "use_center_offset_soft_rule": true,
+        "fov_hard_extreme_only": true,
+        "disable_fov_hard_fail": true
+      }
+    }
+  }
+}

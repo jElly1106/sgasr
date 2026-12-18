@@ -1,5 +1,6 @@
 """Train SGASR on one source/validation/held-out target split."""
 import argparse
+import json
 import random
 from pathlib import Path
 
@@ -40,14 +41,17 @@ def main():
     parser.add_argument("--fold-csv", required=True)
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--checkpoint", type=Path, default=Path("best.pt"))
-    parser.add_argument("--epochs", type=int, default=40)
-    parser.add_argument("--patience", type=int, default=8)
-    parser.add_argument("--img-size", type=int, default=384)
-    parser.add_argument("--batch-size", type=int, default=8)
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--config", type=Path, help="JSON overrides for experiment.json")
+    for key in ("epochs", "patience", "img-size", "batch-size", "workers", "seed"):
+        parser.add_argument("--" + key, type=int)
     parser.add_argument("--no-pretrained", action="store_true")
     parser.add_argument("--eval-only", action="store_true")
+    known, _ = parser.parse_known_args()
+    config = json.loads(known.config.read_text()) if known.config else {}
+    defaults = json.loads(Path(__file__).with_name("experiment.json").read_text())
+    if set(config) - set(defaults):
+        parser.error(f"Unknown configuration fields: {sorted(set(config) - set(defaults))}")
+    parser.set_defaults(**{**defaults, **config})
     args = parser.parse_args()
     if min(args.epochs, args.patience, args.batch_size) < 1:
         parser.error("epochs, patience and batch size must be positive")
@@ -61,15 +65,18 @@ def main():
     train, val, test, df = prepare_dataloaders(
         args.fold_csv, args.data_root, args.img_size, args.batch_size, args.workers
     )
-    model = SGASR(pretrained=not (args.no_pretrained or args.eval_only)).to(device)
+    model = SGASR(
+        pretrained=args.pretrained and not (args.no_pretrained or args.eval_only),
+        prompt_tau=args.prompt_tau, max_style_scale=args.max_style_scale,
+    ).to(device)
     if not args.eval_only:
         args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
         weights = compute_class_weights(df, 5, device)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-            optimizer, mode="max", factor=0.5, patience=2
+            optimizer, mode="max", factor=args.scheduler_factor, patience=args.scheduler_patience
         )
-        amp = device.type == "cuda"
+        amp = args.use_amp and device.type == "cuda"
         scaler = torch.amp.GradScaler("cuda", enabled=amp)
         best, stale = -1.0, 0
         for epoch in range(1, args.epochs + 1):
@@ -77,7 +84,8 @@ def main():
             for images, labels in train:
                 optimizer.zero_grad(set_to_none=True)
                 with torch.autocast(device.type, enabled=amp):
-                    loss = sgasr_loss(model(images.to(device)), labels.to(device), weights)
+                    loss = sgasr_loss(model(images.to(device)), labels.to(device), weights,
+                                      budget_weight=args.budget_weight, target=args.target)
                 scaler.scale(loss).backward()
                 scaler.step(optimizer)
                 scaler.update()
