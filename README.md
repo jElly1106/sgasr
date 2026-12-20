@@ -72,5 +72,4 @@ path for each run.
 
 [sgasr.py](sgasr.py) returns logits under `cls_logits` and implements weighted
 cross entropy plus the batch-mean style budget. [data.py](data.py) computes
-class weights on training samples only. The shared projector is retained for
-checkpoint compatibility and is outside the grading path.
+class weights on training samples only.
