@@ -74,7 +74,3 @@ path for each run.
 cross entropy plus the batch-mean style budget. [data.py](data.py) computes
 class weights on training samples only. The shared projector is retained for
 checkpoint compatibility and is outside the grading path.
-
-This release contains the core implementation. It excludes images, sample IDs,
-partition assignments, split-generation scripts, trained weights and ablations.
-Exact experimental partitions cannot be reconstructed from the seed alone.
